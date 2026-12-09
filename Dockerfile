@@ -1,11 +1,11 @@
-FROM alpine:3.24 AS bin
+FROM alpine:3.25 AS bin
 
 ARG TARGETARCH
 
-ADD https://packages.blackfire.io/binaries/blackfire/2026.12.0/blackfire-linux_${TARGETARCH:-amd64} /usr/local/bin/blackfire
+ADD https://packages.blackfire.io/binaries/blackfire/2026.12.1/blackfire-linux_${TARGETARCH:-amd64} /usr/local/bin/blackfire
 RUN chmod 0555 /usr/local/bin/blackfire
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 ENV BLACKFIRE_CONFIG /dev/null
 ENV BLACKFIRE_LOG_LEVEL 1
@@ -13,7 +13,7 @@ ENV BLACKFIRE_SOCKET tcp://0.0.0.0:8307
 EXPOSE 8307
 
 # `apk add` never touches the packages already shipped by the base image, so
-# openssl & friends stay on whatever version alpine:3.24 was built with. Upgrade
+# openssl & friends stay on whatever version alpine:3.25 was built with. Upgrade
 # them explicitly, otherwise a rebuild keeps publishing known CVEs.
 RUN apk upgrade --no-cache \
  && apk add --no-cache curl ca-certificates \
